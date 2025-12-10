@@ -1,0 +1,20 @@
+workflows:
+  android-app:
+    name: Build Android APK
+    max_build_duration: 60
+    environment:
+      vars:
+        GRADLE_OPTS: "-Xmx4g"
+      android:
+        version: 33
+    scripts:
+      - name: Clean project
+        script: ./gradlew clean
+      - name: Build debug APK
+        script: ./gradlew assembleDebug
+    artifacts:
+      - app/build/outputs/**/*.apk
+    publishing:
+      email:
+        recipients:
+          - "your-email@example.com"
