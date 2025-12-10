@@ -5,16 +5,11 @@ workflows:
     environment:
       vars:
         GRADLE_OPTS: "-Xmx4g"
-      android:
-        version: 33
+      java: 17
     scripts:
       - name: Clean project
         script: ./gradlew clean
       - name: Build debug APK
         script: ./gradlew assembleDebug
     artifacts:
-      - app/build/outputs/**/*.apk
-    publishing:
-      email:
-        recipients:
-          - "your-email@example.com"
+      - app/build/outputs/apk/**/*.apk
