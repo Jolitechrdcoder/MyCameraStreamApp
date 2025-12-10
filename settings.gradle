@@ -1,0 +1,2 @@
+rootProject.name = "MyCameraStreamApp"
+include ':app'
